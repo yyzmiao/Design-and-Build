@@ -1,0 +1,336 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>三舵机示教台 · 设计与建造</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f5;color:#172d3b;font:15px/1.6 "Microsoft YaHei",Arial,sans-serif;--muted:#536876;--line:#d9e2e6;--accent:#066c62;--mono:Consolas,monospace}header{background:#142d3c;color:white}main,header>div{max-width:1240px;margin:auto;padding:0 26px}header>div,.row,.pair{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pair,header>div{justify-content:space-between}header>div{min-height:74px;padding-block:10px}header b{font-size:20px;letter-spacing:.03em}header small{color:#a7c0cc;border-left:1px solid #506873;padding-left:13px;margin-left:6px}h1,h2,h3,p{margin:0}h1{font-size:24px}h2{font-size:18px}h3{font-size:16px}small,.sm{font-size:13px;color:var(--muted)}button,select,input{font:inherit;color:inherit}button,select,input[type=number],input[type=text]{padding:8px 14px;border:1px solid #cbd7db;border-radius:7px;background:white;max-width:100%;line-height:1.35}button{cursor:pointer;font-size:14px;font-weight:600;min-height:36px;transition:background .13s}button:hover:not(:disabled){background:#e8f4f1;border-color:#78aa9d}button:disabled{color:#89999f;background:#f3f6f7;cursor:not-allowed;border-color:#e1e8eb}button.green{background:var(--accent);color:white;border-color:var(--accent)}button.green:hover:not(:disabled){background:#075046}button.red{background:#b63a30;color:white;border-color:#b63a30;font-size:16px;padding:10px 19px}button.red:hover:not(:disabled){background:#922a23}button:disabled.green{background:#97b8b4;color:white;border-color:#97b8b4}button.minor{padding:6px 10px;min-height:30px;border:0;background:transparent;color:var(--accent)}button.minor:disabled{color:#95a6ad}header button{color:#193e48}header button.green{background:#a2ebd4;color:#103d3a}header button.green:hover:not(:disabled){background:#8cd4bf}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #dea63b;outline-offset:2px}input[type=checkbox]{accent-color:#066c62;width:17px;height:17px;vertical-align:middle}a{color:var(--accent)}main{padding-block:20px 38px}.lead{margin-bottom:16px}.lead p{color:var(--muted);font-size:14px}.hint{border:1px solid #eddbb9;background:#fff8e9;color:#845422;border-radius:9px;padding:10px 15px;font-size:14px;display:flex;align-items:center;gap:10px;margin-bottom:18px}.hint.live{color:#10584a;background:#e4f6ef;border-color:#cae6dc}.dot{width:8px;height:8px;border-radius:50%;background:currentColor;flex-shrink:0}.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start}.panel{border:1px solid var(--line);border-radius:13px;background:#fff;padding:20px 23px;min-width:0;box-shadow:0 2px 4px #132d3a03}.panelhead{padding-bottom:14px;border-bottom:1px solid var(--line)}.panelhead select{font-size:13px;padding:6px 9px}.num{font:600 31px var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.04em;color:var(--accent)}.tag{font:600 14px var(--mono);color:#176761;background:#e7f3f0;border-radius:6px;padding:5px 8px}.axis{padding:14px 0 13px;border-bottom:1px solid var(--line)}.axis .pin{font:14px var(--mono);color:var(--muted)}.axis .target{width:69px;padding:5px 4px 5px 7px;font:17px var(--mono);text-align:center}.axis .controls{margin-top:9px;display:grid;grid-template-columns:42px 1fr 42px;gap:14px;align-items:center}.axis .controls button{font:bold 16px var(--mono);padding:0;height:37px}.axis input[type=range]{width:100%;margin:0;height:25px;background:transparent;cursor:pointer;accent-color:#08796b;touch-action:pan-y}.axis .scale{display:flex;align-items:center;justify-content:space-between;color:#677c87;font:12px var(--mono)}.axis .row{gap:8px}.axis.off{opacity:.55}.state{border-radius:6px;font-size:13px;font-weight:600;color:#b87524;background:#fff1d9;padding:5px 10px}.state.live{background:#dff6ea;color:#166451}.above{margin-top:15px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}th,td{text-align:right;padding:12px 5px;border-bottom:1px solid #e4ebed}th{text-transform:uppercase;font-size:12px;font-weight:500;color:var(--muted)}td{text-align:right;font:16px var(--mono)}th:first-child,td:first-child{text-align:left;padding-left:0}td:first-child{font:600 14px "Microsoft YaHei",sans-serif}td:last-child{padding-right:0}td button{padding:6px 9px;font-size:13px;min-height:32px}td button+button{margin-left:6px}td small{font:12px var(--mono)}.diff{display:flex;align-items:center;justify-content:space-between;background:#e9f4f1;color:#135950;border-radius:7px;padding:11px 13px;margin:14px 0;gap:6px;flex-wrap:wrap}.diff span{font:600 17px var(--mono)}.file{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}.file .row{gap:7px}.file button{font-size:13px;padding:8px 10px}.route{color:#284e5e;font-size:14px}.actionwrap{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.scroll{overflow-x:auto}.foot{font-size:13px;color:var(--muted);margin:16px 0}.foot b{color:#814321}.muted{color:var(--muted)}dialog{width:min(660px,96vw);color:#17313e;border:1px solid #ccd9de;border-radius:16px;max-height:92vh;padding:24px;box-shadow:0 20px 95px #09212d32}dialog::backdrop{background:#0f2b3aa0}dialog h2{font-size:21px}dialog p,li{margin:8px 0}dialog input[type=number],dialog select{font-size:15px;width:72px;padding:7px 5px;text-align:center}dialog th,dialog td{text-align:center}dialog h3{margin-top:13px}dialog .note{background:#fff4e2;color:#844320;border-radius:6px;padding:9px 12px;font-size:14px}textarea{display:block;width:100%;padding:14px;height:46vh;resize:vertical;font:13px/1.55 var(--mono);border:1px solid #c8d7dc;border-radius:8px;margin:12px 0;white-space:pre;background:#f3f7f8}#snack{position:fixed;left:50%;transform:translateX(-50%);bottom:25px;background:#153344;color:white;max-width:94%;border-radius:8px;padding:12px 20px;box-shadow:0 3px 12px #10212b26}#msg{flex:1}#status{font-size:13px}.nomove{color:#8b4f1c}summary{cursor:pointer;color:var(--accent);font-size:14px;font-weight:600}#log{font-family:var(--mono);max-height:150px;overflow:auto;white-space:pre-wrap;margin:0 0 8px}#records{max-height:410px;overflow:auto}.inline{padding:8px 11px;border:1px solid #d5dfe2;border-radius:7px}#files{margin-top:10px}.brief{font-size:13px;color:#405c68}#keys{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.noborder{border:0}.help{margin-bottom:14px}kbd{font:13px var(--mono);border:1px solid #cbd7da;border-radius:4px;padding:2px 4px}
+@media(max-width:980px){.grid{grid-template-columns:1fr}main,header>div{max-width:760px}.axis{padding:12px 0}}@media(max-width:600px){main,header>div{padding:12px}.panel{padding:14px}header small{display:none}header b{font-size:18px}.row,.pair{gap:7px}.lead p{font-size:13px}.axis .num{font-size:24px}.axis .target{width:58px}.lead h1{font-size:20px}.tag{font-size:12px}.axis .controls{gap:9px}.axis h3{font-size:15px}button{padding:7px 11px}.hint{font-size:13px;margin-bottom:12px}.axis .row{gap:5px}.axis .pin{font-size:12px}.axis small{font-size:12px}td{font-size:14px}td button{padding:4px 6px}td:first-child{font-size:13px}dialog{padding:14px}dialog input[type=number],dialog select{width:54px}dialog th,dialog td{padding:10px 3px}#snack{width:90%}.axis .scale{font-size:11px}}
+</style></head>
+<body><header><div><div class="row"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#99e3ce" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 30h19M6 29l3-6h7l3 6M11 21L6 10M15 21l-4-10M12 6l13 5M11 10l12 5M26 16v6m-4 2h8"/><circle cx="8" cy="7" r="4"/><circle cx="26" cy="13" r="3"/></svg><b>三舵机示教台</b><small>设计与建造</small></div>
+<div class="row"><span class="state" id="mode">离线练习</span><button onclick="firmware()" id="upload">① 复制固件</button><button class="green" id="usb" onclick="connect()">② 连接 USB</button></div></div></header>
+<main><div class="pair lead"><div><h1>手动调角与点位记录</h1><p>拖动滑块粗调，用 ±1° 对准。观察机械臂停稳后再记录。</p></div><div id="keys"><button onclick="$('guide').showModal()">使用说明</button><button id="setup" onclick="setupDlg()">引脚与限位</button><button class="red" id="stop" onclick="hold()">■ 暂停运动</button></div></div>
+<div class="hint" id="banner"><i class="dot"></i><span id="msg" aria-live="polite">当前是离线练习，滑块不会控制实物。先上传固件，再连接 USB。</span></div>
+<div class="grid"><section class="panel"><div class="pair panelhead"><h2>关节控制</h2><div class="row"><small>每轴速度</small><select id="speed" aria-label="速度"><option value="150">慢速 · 6.7°/秒</option><option value="80" selected>常速 · 12.5°/秒</option><option value="40">快速 · 25°/秒</option></select></div></div>
+<div id="axes"></div>
+<div class="pair above"><span id="status"></span><button id="freeze" onclick="hold()">停在当前角</button></div>
+<p class="sm above">大号数字为已发指令角，右边输入框为目标角。普通三线舵机没有轴角回读，停稳和间隙需目视确认。</p>
+</section><section class="panel"><div class="pair panelhead"><h2>示教点位</h2><button class="minor" onclick="morePoint()" id="extra">＋ 加一个测量点</button></div>
+<div id="records"><table><thead><tr><th>位置</th><th>J1</th><th>J2</th><th>J3</th><th>操作</th></tr></thead><tbody id="points"></tbody></table></div>
+<div id="diff" class="diff"></div><p id="route" class="route"></p><div id="files" class="row"><button onclick="runOnce()" id="runOnce">空跑一次</button><button class="green" onclick="replayCode()" id="makeCode">生成 A → B 程序</button><button onclick="csv()">导出角度表</button></div>
+<div class="file"><div class="pair"><b>本机点位库</b><span class="sm" id="bank"></span></div><div class="row above"><button onclick="backup()">备份 JSON</button><button id="importBtn" onclick="$('file').click()">恢复备份</button><input id="file" type="file" accept=".json" hidden onchange="restore(this)"><button class="minor" id="erase" onclick="erase()">清空本组</button></div></div>
+</section></div>
+<div class="foot"><b>空臂示教</b>　保持气阀与负载断开，手离开连杆和扫掠区。按 <kbd>Esc</kbd> 暂停并保持指令。软件暂停无法隔离电源，关节仍可能受力。</div>
+<details class="panel"><summary>串口与操作记录</summary><pre id="log"></pre></details></main>
+<dialog id="ask"><h2>请确认</h2><p id="question"></p><form method="dialog" class="row"><button value="cancel" autofocus>取消</button><button value="ok" class="green">确认</button></form></dialog><dialog id="config"><div class="pair"><h2>引脚、初始角与限位</h2><button onclick="$('config').close()">关闭</button></div><p id="configHint" class="sm"></p>
+<div class="scroll"><table><thead><tr><th>轴</th><th>信号脚</th><th>最小 °</th><th>起始 °</th><th>最大 °</th></tr></thead><tbody id="cfg"></tbody></table></div>
+<p class="sm">J1 建议接底座，J2、J3 分别对应两侧连杆。按控制板丝印选信号脚，D0 和 D1 留给串口。每个引脚只能用一次。角度均为 0–180 的整数。</p>
+<label class="row">启用范围 <select id="mask" style="width:auto"><option value="1">仅 J1</option><option value="2">仅 J2</option><option value="4">仅 J3</option><option value="7">全部三轴</option></select></label>
+<p class="note" id="warning">启用即会向所选舵机发送起始角，第一步可能突然转动。示例 90° 和 85–95° 无法保证适合现有装配。单轴模式下其他轴无保持力，先做好机械支撑。</p>
+<label id="verify"><input type="checkbox" id="agree"> 已核对信号线、独立供电和共地，确认起始姿态、允许运动范围及支撑，人员已离开运动区。</label>
+<p id="cfgerr" role="alert" style="color:#ae3525"></p><div class="row"><button id="apply" class="green" onclick="applyConfig()">保存</button><button onclick="$('config').close()">取消</button></div></dialog>
+<dialog id="code"><div class="pair"><h2 id="codeName"></h2><button onclick="$('code').close()">关闭</button></div><p class="sm" id="codeNote"></p><textarea id="src" readonly spellcheck="false"></textarea><div class="row"><button class="green" id="copy" onclick="copyCode()">复制全部代码</button><button onclick="download($('codeName').textContent,$('src').value)">下载 .ino</button></div></dialog>
+<dialog id="guide"><div class="pair"><h2>第一次使用</h2><button onclick="$('guide').close()">关闭</button></div><ol>
+<li>用电脑 Chrome 或 Edge 直接打开此页。离线模式可试滑块，练习与实机数据分开。</li>
+<li>断开执行器供能并支撑空臂，备份原程序。复制固件，粘贴进 Arduino IDE 空白草图替换全部内容，安装 Arduino Servo 库，选择实际板型和端口，上传一次。</li>
+<li>关掉 IDE 的串口监视器与绘图器，点连接 USB，选实际板端口。连接会让部分板复位。收到匹配握手后才允许启用。</li>
+<li>核对信号线、供电、公共参考地和机构允许范围。若不知道起始角，先向发放方核对或在老师指导下解耦标定。禁止扫全行程寻找机械极限。先试单轴小步，再三轴示教。切换轴组、调整实机限位或速度须在安全支撑后停止供能并复位重连。</li>
+<li>记录 A 取件和 B 放件即可看到角差。另存两个上方点可生成六段姿态序列。附加测量点只存档。点「移到」回到首点，核对全程无干涉后点「空跑一次」，可在本页面试跑，不用重刷。回到某点前先查整段路径，指令插补不保证末端走直线。</li>
+<li>导出 JSON 和 CSV 后再换电脑或浏览器。生成的 ABReplay 只控制三轴空臂。串口 115200，换行，ARM 直接到首点，NEXT 单步，PLAY 连续一轮，! 暂停，RESUME 解除暂停。上传回放程序后，若要重调滑块需重新上传 ArmTeach。</li></ol></dialog><div id="snack" hidden></div>
+<script>
+const sketch="// ArmTeach | Arduino Uno R3 + Servo | 115200 baud, LF\n// 单文件示教固件。引脚、起始角、限位由电脑界面发送。启动不 attach，不控制气阀。\n// 位置表示 Servo.write 的整数指令角，不能读回舵机轴的物理角度。\n#include <Servo.h>\n#include <stdlib.h>\n#include <string.h>\n\nServo joint[3];\nint pinNo[3],lo[3],hi[3],cur[3],goal[3];\nint mask=0, intervalMs=80;\nbool locked=false,invalidLine=false;\nunsigned long lastBeat=0,lastStep=0,lastReport=0;\nchar buf[86];\nbyte used=0;\n\nvoid reportPos(){\n  Serial.print(F(\"POS \")); Serial.print(mask); Serial.print(' '); Serial.print(locked?1:0);\n  for(byte i=0;i<3;i++){Serial.print(' ');Serial.print(cur[i]);}\n  for(byte i=0;i<3;i++){Serial.print(' ');Serial.print(goal[i]);}\n  Serial.println(); lastReport=millis();\n}\nvoid freezeArm(){\n  for(byte i=0;i<3;i++)goal[i]=cur[i];\n  locked=mask!=0;\n  reportPos(); // 保持上一次脉冲，软件暂停不能代替硬件停机\n}\nbool readCommand(){\n  char *op=strtok(buf,\" \");\n  if(!op)return true;\n  int v[14];byte n=0;\n  for(char *q=strtok(NULL,\" \");q;q=strtok(NULL,\" \")){\n    if(n>=14||strlen(q)>3||strspn(q,\"0123456789\")!=strlen(q))return false;\n    v[n++]=atoi(q);\n  }\n  if(!strcmp(op,\"HELLO\")&&!n){\n    if(mask)freezeArm();\n    Serial.print(F(\"ARMTEACH1 \"));Serial.println(mask);return true;\n  }\n  if(!strcmp(op,\"HOLD\")&&!n){freezeArm();return true;}\n  // ARM mask ms pin0 min0 start0 max0 pin1 ... pin2 ...\n  if(!strcmp(op,\"ARM\")&&n==14&&!mask){\n    if(v[0]<1||v[0]>7||v[1]<40||v[1]>200)return false;\n    for(byte i=0;i<3;i++){\n      int k=2+i*4;\n      if(v[k]<2||v[k]>12||v[k+1]>=v[k+3]||v[k+3]>180||\n         v[k+2]<v[k+1]||v[k+2]>v[k+3])return false;\n      for(byte j=0;j<i;j++)if(v[k]==v[2+j*4])return false;\n    }\n    intervalMs=v[1]; mask=v[0]; locked=false;\n    for(byte i=0;i<3;i++){\n      int k=2+i*4;\n      pinNo[i]=v[k];lo[i]=v[k+1];hi[i]=v[k+3];cur[i]=goal[i]=v[k+2];\n      if(mask&(1<<i)){\n        // 先预置第一个脉宽，避免先输出库默认值。与普通 Servo.write 映射一致。\n        joint[i].writeMicroseconds(544L+1856L*cur[i]/180);\n        joint[i].attach(pinNo[i]);joint[i].write(cur[i]);\n      }\n    }\n    lastBeat=lastStep=millis();reportPos();return true;\n  }\n  if(!mask)return false;\n  if(!strcmp(op,\"PING\")&&!n){lastBeat=millis();return true;}\n  if(!strcmp(op,\"RESUME\")&&!n&&locked){\n    lastBeat=lastStep=millis();locked=false;reportPos();return true;\n  }\n  if(!strcmp(op,\"SET\")&&n==3&&!locked){\n    for(byte i=0;i<3;i++)\n      if(v[i]<lo[i]||v[i]>hi[i]||(!(mask&(1<<i))&&v[i]!=cur[i]))return false;\n    for(byte i=0;i<3;i++)goal[i]=v[i];\n    return true;\n  }\n  return false;\n}\nvoid setup(){\n  Serial.begin(115200);\n  Serial.println(F(\"ARMTEACH1 0\"));\n}\nvoid loop(){\n  // 心跳超时先丢弃旧目标，恢复通信也不会接着跑。\n  if(mask&&!locked&&millis()-lastBeat>650)freezeArm();\n  for(byte count=0;count<48&&Serial.available();count++){\n    char c=Serial.read();\n    if(c=='!'){used=0;invalidLine=true;freezeArm();continue;}\n    if(c=='\\n'||c=='\\r'){\n      buf[used]=0;\n      if(invalidLine||(used&&!readCommand())){\n        if(mask&&!locked)freezeArm();\n        if(used)Serial.println(F(\"ERR\"));\n      }\n      invalidLine=false;used=0;\n    }else if(c>=32&&c<=126&&used<sizeof(buf)-1)buf[used++]=c;\n    else invalidLine=true;\n  }\n  if(!mask)return;\n  if(!locked&&millis()-lastStep>=(unsigned long)intervalMs){\n    lastStep=millis();\n    for(byte i=0;i<3;i++)if((mask&(1<<i))&&cur[i]!=goal[i]){\n      cur[i]+=(goal[i]>cur[i])?1:-1;\n      joint[i].write(cur[i]);\n    }\n  }\n  if(millis()-lastReport>=100)reportPos();\n}\n", replay="// ABReplay | Arduino Uno R3 + Servo | 115200 baud, LF\n// @SOURCE@\n// 只回放角度，不控制吸盘。先确认空臂起始姿态和全过程净空，再发 ARM。\n// 每次发 NEXT 走一段（终点再发 NEXT 将返回起点），或在起点发 PLAY 连续空跑一轮。! 暂停并取消本轮。\n#include <Servo.h>\n#include <string.h>\nconst bool DEMO_ONLY=@DEMO@;\nconst byte pins[3]={@PINS@};\nconst byte lo[3]={@LOW@},hi[3]={@HIGH@};\nconst byte poses[][3]={\n@DATA@\n};\nconst byte order[]={@ORDER@};\nconst byte steps=sizeof(order);\nconst unsigned long tickMs=@SPEED@;\nconst unsigned long dwellMs=900;\nServo servos[3];\nint nowDeg[3];\nbyte currentStep=0;\nbool armed=false,running=false,continuous=false,dwelling=false,halted=false;\nunsigned long since=0;\nchar buffer[18];byte used=0;bool bad=false;\nvoid stopRun(){\n  if(armed){running=continuous=dwelling=false;halted=true;}\n  Serial.println(F(\"HOLD. Inspect setup before RESUME.\"));\n}\nvoid show(){\n  Serial.print(F(\"STEP \"));Serial.print(currentStep);\n  for(byte j=0;j<3;j++){Serial.print(' ');Serial.print(nowDeg[j]);}\n  Serial.println();\n}\nvoid handle(){\n  if(!strcmp(buffer,\"ARM\")&&!armed){\n    for(byte i=0;i<steps;i++)for(byte j=0;j<3;j++)\n      if(poses[order[i]][j]<lo[j]||poses[order[i]][j]>hi[j]){Serial.println(F(\"LIMIT\"));return;}\n    for(byte j=0;j<3;j++){\n      nowDeg[j]=poses[order[0]][j];\n      if(!DEMO_ONLY){\n        servos[j].writeMicroseconds(544L+1856L*nowDeg[j]/180);\n        servos[j].attach(pins[j]);servos[j].write(nowDeg[j]);\n      }\n    }\n    armed=true;show();return;\n  }\n  if(!strcmp(buffer,\"RESUME\")&&halted){halted=false;show();return;}\n  if(!strcmp(buffer,\"STOP\")){stopRun();return;}\n  if(armed&&!running&&!halted){\n    if(!strcmp(buffer,\"NEXT\")){continuous=false;running=true;since=millis();return;}\n    if(!strcmp(buffer,\"PLAY\")&&currentStep==0){continuous=running=true;since=millis();return;}\n  }\n  Serial.println(F(\"CHECK STATE\"));\n}\nvoid setup(){\n  Serial.begin(115200);\n  Serial.println(DEMO_ONLY?F(\"SIMULATION. No outputs.\"):F(\"REAL. ARM jumps to first pose. Check before sending.\"));\n}\nvoid loop(){\n  while(Serial.available()){\n    char c=Serial.read();\n    if(c=='!'){stopRun();bad=true;used=0;continue;}\n    if(c=='\\r'||c=='\\n'){\n      buffer[used]=0;if(used&&!bad)handle();used=0;bad=false;\n    }else if(c>=32&&c<=126&&used<sizeof(buffer)-1)buffer[used++]=c;\n    else bad=true;\n  }\n  if(!running)return;\n  if(dwelling){\n    if(millis()-since<dwellMs)return;\n    dwelling=false;since=millis();\n    if(!continuous||currentStep==steps-1){running=false;continuous=false;Serial.println(F(\"DONE\"));}\n    return;\n  }\n  if(millis()-since<tickMs)return;\n  since=millis();\n  byte next=(currentStep+1)%steps;\n  bool finished=true;\n  for(byte j=0;j<3;j++){\n    int target=poses[order[next]][j];\n    if(target!=nowDeg[j]){\n      nowDeg[j]+=target>nowDeg[j]?1:-1;\n      if(!DEMO_ONLY)servos[j].write(nowDeg[j]);\n      finished=false;\n    }\n  }\n  if(finished){currentStep=next;show();dwelling=true;since=millis();}\n}\n";
+
+const $=id=>document.getElementById(id), axes=['底座','连杆 1','连杆 2'],fixed=['A 取件','B 放件','A 上方','B 上方'];
+const fmt=v=>v+'°', same=(a,b)=>a.every((v,i)=>v===b[i]),clone=x=>JSON.parse(JSON.stringify(x));
+const fresh=real=>({version:1,source:real?'usb':'demo',cfg:[3,5,6].map(pin=>[pin,real?85:0,90,real?95:180]),period:real?150:80,points:fixed.map(name=>({name,pos:null}))});
+function valid(d,real){
+ const within=(v,l,h)=>Number.isInteger(v)&&v>=l&&v<=h;
+ return d&&d.version===1&&d.source===(real?'usb':'demo')&&[40,80,150].includes(d.period)&&
+ Array.isArray(d.cfg)&&d.cfg.length===3&&d.cfg.every(a=>Array.isArray(a)&&a.length===4&&within(a[0],2,12)&&within(a[1],0,179)&&within(a[3],a[1]+1,180)&&within(a[2],a[1],a[3]))&&new Set(d.cfg.map(a=>a[0])).size===3&&
+ Array.isArray(d.points)&&d.points.length>=4&&d.points.length<=40&&d.points.every((r,i)=>r&&r.name===(fixed[i]||'测量 '+(i-3))&&(r.pos===null||Array.isArray(r.pos)&&r.pos.length===3&&r.pos.every((v,j)=>within(v,d.cfg[j][1],d.cfg[j][3]))))
+}
+let real=false,db,cur,goal,echo,mask=7,phase='demo',paused=false,settleTime=0,lastStep=0,lastReply=0,lastTx=0,dirty=false,holdPending=false,noticeTimer;
+let connection=null, generation=0, armingMask=0;
+function ask(t){
+ const dlg=$('ask');dlg.returnValue='cancel';$('question').textContent=t;
+ return new Promise(resolve=>{dlg.addEventListener('close',()=>resolve(dlg.returnValue==='ok'),{once:true});dlg.showModal()})
+}
+let run=null;
+async function runOnce(){
+ if(run||!routeValid()||!stable())return;
+ const items=db.points[2].pos?[2,0,2,3,1,3]:[0,1],first=db.points[items[0]];
+ if(!same(cur,first.pos)){toast('先检查回程，再用「移到」到达 '+first.name);return}
+ if(real&&!(await ask('空臂试跑一轮，依次经过 '+items.map(i=>db.points[i].name).join(' → ')+'。确认全程无干涉、人员已离开，气阀和负载已断开？')))return;
+ if(!stable()||!routeValid()||!same(cur,first.pos))return;
+ run={items,index:0,next:performance.now()};runTick();update()
+}
+function runTick(){
+ if(!run||!stable()||performance.now()-settleTime<900||performance.now()<run.next)return;
+ run.index++;
+ if(run.index>=run.items.length){run=null;update();msg((real?'实机':'离线')+'空跑指令已完成。请核对落点和中间姿态。');return}
+ const p=db.points[run.items[run.index]];
+ msg('空跑 '+(run.index+1)+' / '+run.items.length+' · 前往 '+p.name+'，按 Esc 暂停并取消剩余动作。');
+ goal=p.pos.slice();dirty=real;settleTime=performance.now();run.next=settleTime+900;
+}
+function toast(txt){$('snack').hidden=false;$('snack').textContent=txt;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('snack').hidden=true,3500)}
+function log(t){$('log').textContent=(new Date().toLocaleTimeString()+'  '+t+'\n'+$('log').textContent).slice(0,2500)}
+function msg(t){$('msg').textContent=t;log(t)}
+function storageKey(){return 'ArmTeach.1.'+(real?'usb':'demo')}
+function save(){try{localStorage.setItem(storageKey(),JSON.stringify(db))}catch{toast('浏览器未能保存，请导出 JSON 备份')}}
+function loadBank(){
+ db=fresh(real);
+ try{let data=JSON.parse(localStorage.getItem(storageKey()));if(valid(data,real))db=data}catch{}
+ initPos();$('speed').value=db.period;render()
+}
+function initPos(){
+ run=null;
+ cur=db.cfg.map(a=>a[2]);goal=[...cur];echo=[...cur];dirty=false;paused=false;holdPending=false;settleTime=0;lastStep=performance.now()
+}
+const ready=()=>phase==='demo'||phase==='armed';
+function stopped(){return ready()&&!paused&&!holdPending&&!dirty&&same(cur,goal)&&same(echo,goal)}
+function stable(){return stopped()&&mask===7&&performance.now()-settleTime>=350}
+function axisEnabled(i){return ready()&&!paused&&!holdPending&&(mask&(1<<i))}
+function setGoal(i,v){
+ if(run||!axisEnabled(i))return;
+ if(!Number.isInteger(v)||v<db.cfg[i][1]||v>db.cfg[i][3]){toast('超出本轴限位，请输入范围内的整数');$('v'+i).value=goal[i];return}
+ goal[i]=v;dirty=real;settleTime=performance.now();$('v'+i).value=v;update()
+}
+function render(){
+ $('axes').innerHTML=db.cfg.map(([pin,l,s,h],i)=>'<div class="axis" id="a'+i+'"><div class="pair"><div class="row"><span class="tag">J'+(i+1)+'</span><h3>'+axes[i]+'</h3><span class="pin">D'+pin+'</span></div><div class="row"><span class="num" id="p'+i+'"></span><small>目标</small><input class="target" aria-label="J'+(i+1)+'目标角" id="v'+i+'" type="number" min="'+l+'" max="'+h+'" value="'+goal[i]+'" onchange="setGoal('+i+',this.value===\'\'?NaN:+this.value)" onkeydown="if(event.key===\'Enter\')this.blur()">°</div></div><div class="controls"><button id="m'+i+'" onclick="setGoal('+i+',goal['+i+']-1)">−1°</button><div><input id="s'+i+'" type="range" aria-label="J'+(i+1)+'滑块" min="'+l+'" max="'+h+'" step="1" value="'+goal[i]+'" oninput="setGoal('+i+',+this.value)"><div class="scale"><span>'+fmt(l)+'</span><span id="us'+i+'"></span><span>'+fmt(h)+'</span></div></div><button id="b'+i+'" onclick="setGoal('+i+',goal['+i+']+1)">+1°</button></div></div>').join('');
+ $('mode').textContent=real?(phase==='armed'?'实机控制':phase==='ready'?'实机待启用':'连接中'):'离线练习';
+ $('mode').classList.toggle('live',real);$('banner').classList.toggle('live',real&&phase==='armed');
+ $('speed').disabled=real&&phase!=='ready';
+ $('bank').textContent=real?'实机记录':'练习数据 · 无硬件输出';
+ $('usb').textContent=real?'断开 USB':'② 连接 USB';
+ $('setup').textContent=phase==='ready'?'③ 核对并启用':'引脚与限位';
+ $('setup').disabled=real&&phase!=='ready';
+ $('importBtn').disabled=real&&phase!=='ready';
+ $('speed').value=db.period;
+ renderPoints();update()
+}
+function update(){
+ const now=performance.now();
+ if(!stopped())settleTime=now;
+ for(let i=0;i<3;i++){
+  const en=!run&&axisEnabled(i),on=ready()&&!!(mask&(1<<i));
+  $('a'+i).classList.toggle('off',!on);
+  $('p'+i).textContent=on?fmt(cur[i]):'—';
+  $('us'+i).textContent=on?Math.floor(544+1856*cur[i]/180)+' μs':'未启用';
+  $('s'+i).value=goal[i];if(document.activeElement!==$('v'+i))$('v'+i).value=goal[i];
+  $('v'+i).disabled=$('s'+i).disabled=!en;
+  $('m'+i).disabled=!en||goal[i]<=db.cfg[i][1];$('b'+i).disabled=!en||goal[i]>=db.cfg[i][3]
+ }
+ $('status').textContent=!ready()?'等待启用':paused?'已暂停，旧目标已取消':holdPending?'等待板端确认':!stopped()?'向目标移动中…':mask!==7?'单轴测试，三轴启用后可记录':stable()?'指令已到目标 · 目视确认后记录':'等待指令稳定…';
+ $('stop').disabled=!ready()||paused;
+ $('freeze').textContent=paused?'解除暂停':'停在当前角';
+ $('freeze').disabled=!ready()||holdPending;
+ $('freeze').onclick=paused?resume:hold;
+ document.querySelectorAll('.capture').forEach(el=>el.disabled=!!run||!stable());
+ document.querySelectorAll('.recall').forEach(el=>el.disabled=!!run||!stable()||!db.points[+el.dataset.id].pos);
+ $('extra').disabled=!!run||!stable()||db.points.length>=40;
+ $('makeCode').disabled=!!run||!routeValid();
+ $('runOnce').disabled=!!run||!stable()||!routeValid();
+ $('setup').disabled=!!run||(real&&phase!=='ready');
+ $('erase').disabled=!!run;$('importBtn').disabled=!!run||(real&&phase!=='ready');
+ if(connection||phase==='demo')$('usb').disabled=!!run&&!real;
+ $('speed').disabled=!!run||(real&&phase!=='ready');
+ document.querySelectorAll('#points .minor').forEach(el=>el.disabled=!!run);
+}
+function routeValid(){
+ const [a,b,u,v]=db.points.map(r=>r.pos);
+ return !!(a&&b&&!same(a,b)&&((!u&&!v)||(u&&v&&!same(a,u)&&!same(b,v)&&!same(u,v))))
+}
+function renderPoints(){
+ $('points').innerHTML=db.points.map(({name,pos},i)=>'<tr><td>'+name+'</td>'+(pos||[null,null,null]).map(v=>'<td>'+(v==null?'—':fmt(v))+'</td>').join('')+'<td><button class="capture" onclick="record('+i+')">'+(pos?'重记':'记录')+'</button><button class="recall" data-id="'+i+'" onclick="recall('+i+')">移到</button>'+(pos?'<button aria-label="清除'+name+'" class="minor" onclick="removeAt('+i+')">×</button>':'')+'</td></tr>').join('');
+ let [a,b,u,v]=db.points.map(r=>r.pos);
+ $('diff').innerHTML='<b>B − A</b>'+(a&&b?a.map((x,i)=>'<span>J'+(i+1)+' '+(b[i]>x?'+':'')+fmt(b[i]-x)+'</span>').join(''):'<small>记录两点后计算各轴的有符号角差</small>');
+ $('route').textContent=!a||!b?'先记 A 和 B。要抬升搬运，再补记两个上方点。':same(a,b)?'A 与 B 角度相同，请重记。':!u&&!v?'两点空载测试　A → B。先确认中间没有障碍。':!routeValid()?'请补齐两个不同的上方点，且与各自接触点不同。':'四点空载路径　A 上方 → A → A 上方 → B 上方 → B → B 上方';
+ update()
+}
+async function record(i){
+ if(!stable())return;
+ if(db.points[i].pos&&!(await ask('用当前指令角覆盖 '+db.points[i].name+'？')))return;
+ if(!stable())return;
+ db.points[i].pos=cur.slice();save();renderPoints();log('已记录 '+db.points[i].name+'  '+cur.join(' / '));toast('已记下 '+db.points[i].name)
+}
+function morePoint(){if(!stable()||db.points.length>=40)return;db.points.push({name:'测量 '+(db.points.length-3),pos:null});record(db.points.length-1);$('records').scrollTop=$('records').scrollHeight}
+async function removeAt(i){if(!(await ask('清除 '+db.points[i].name+' 的角度？')))return;db.points[i].pos=null;save();renderPoints()}
+async function erase(){if(await ask('清空当前'+(real?'实机':'离线')+'点位库？可先导出备份。')){db.points=fresh(real).points;save();renderPoints()}}
+async function recall(i){
+ let r=db.points[i];if(!stable()||!r.pos)return;
+ if(real&&!(await ask('将从当前姿态直接移到 '+r.name+'，角度 '+r.pos.join(' / ')+'。已检查整段路径、空载且人员远离？')))return;
+ if(!stable())return;
+ if(real&&performance.now()-lastReply>500){hold();return}
+ goal=[...r.pos];dirty=real;settleTime=performance.now();update()
+}
+$('speed').onchange=()=>{if(!real||phase==='ready'){db.period=+$('speed').value;save()}};
+function setupDlg(){
+ if(real&&phase!=='ready')return;
+ $('cfg').innerHTML=db.cfg.map(([pin,...vals],i)=>'<tr><td>J'+(i+1)+'</td><td><select aria-label="J'+(i+1)+'信号脚">'+Array.from({length:11},(_,j)=>'<option value="'+(j+2)+'" '+(j+2===pin?'selected':'')+'>D'+(j+2)+'</option>').join('')+'</select></td>'+vals.map((v,j)=>'<td><input aria-label="J'+(i+1)+' '+['最小角','起始角','最大角'][j]+'" type="number" min="0" max="180" value="'+v+'"></td>').join('')+'</tr>').join('');
+ $('configHint').textContent=real?'界面数值是待核对的设定。请根据板子的接线和已标定的机构填写，初次只选一轴。':'这里配置离线练习。实机接通后有单独的限位和启用设置。';
+ $('cfgerr').textContent='';$('verify').hidden=!real;$('agree').checked=false;$('mask').value=real?1:7;$('mask').disabled=!real;
+ $('apply').textContent=real?'确认并发送起始角':'保存练习参数';$('config').showModal()
+}
+async function applyConfig(){
+ const cfg=[...$('cfg').rows].map(r=>[...r.querySelectorAll('select,input')].map(e=>e.value===''?NaN:+e.value));
+ const err=x=>$('cfgerr').textContent=x;
+ if(!valid({...db,cfg,points:fresh(real).points},real))return err('请核对引脚不重复，且最小值 ≤ 起始值 ≤ 最大值。最小值与最大值不能相同。');
+ if(real&&!$('agree').checked)return err('请先完成实机检查并勾选确认。');
+ if(real&&phase!=='ready')return;
+ if(db.points.some(p=>p.pos)&&(cfg.some((a,i)=>a[0]!==db.cfg[i][0])||!valid({...db,cfg},real))){
+  if(!(await ask('引脚变化或限位与旧点冲突。继续将清空本组点位，取消可返回备份。')))return;
+  db.points=fresh(real).points
+ }
+ db.cfg=cfg;save();initPos();$('config').close();
+ if(real){
+  phase='arming';armingMask=+$('mask').value;lastReply=performance.now();
+  send('ARM '+[armingMask,db.period,...cfg.flat()].join(' '));msg('等待控制板确认起始指令…')
+ }
+ render()
+}
+
+function send(line){
+ const s=connection;if(!s?.writer)return;
+ const data=new TextEncoder().encode(line+'\n');
+ s.writer.write(data).catch(()=>{if(connection===s)disconnect('串口写入失败。请检查数据线与板子状态。')})
+}
+async function disconnect(reason){
+ const s=connection;
+ if(!s)return;
+ if(phase==='armed'||phase==='arming')send('!');
+ connection=null;generation++;
+ if($('ask').open)$('ask').close('cancel');if($('config').open)$('config').close();
+ real=false;phase='demo';mask=7;loadBank();msg(reason||'已断开。现为离线练习，实机记录仍在实机库。重新连接前先确认支撑和姿态。');
+ try{await s.reader?.cancel()}catch{}
+ try{await s.writer?.close()}catch{}
+ try{s.writer?.releaseLock()}catch{}
+ try{await s.port.close()}catch{}
+}
+async function connect(){
+ if(connection){await disconnect();return}
+ if(!navigator.serial){msg('此浏览器没有可用的 Web Serial。请用桌面 Chrome 或 Edge 打开本地原始 HTML。');return}
+ let port;
+ $('usb').disabled=true;
+ try{
+  port=await navigator.serial.requestPort();
+  await port.open({baudRate:115200});
+  const s={port,reader:port.readable.getReader(),writer:port.writable.getWriter(),id:++generation};
+  connection=s;real=true;mask=0;phase='connecting';loadBank();msg('等待 ArmTeach 固件握手。连接本身不会发舵机指令。');
+  const retry=()=>{if(s===connection&&phase==='connecting')send('HELLO')};
+  [1200,2200,3400].forEach(ms=>setTimeout(retry,ms));
+  setTimeout(()=>{if(s===connection&&phase==='connecting')disconnect('未收到示教固件握手。确认已上传 ArmTeach 并关闭其他串口工具。')},5200);
+  readLoop(s)
+ }catch(e){
+  if(port&&!connection)try{await port.close()}catch{}
+  msg(e.name==='NotFoundError'?'未选择串口。仍可离线练习。':'无法打开串口。关闭串口监视器，确认 USB 数据线和驱动。'+e.message)
+ }finally{$('usb').disabled=false}
+}
+async function readLoop(s){
+ let pending='';const dec=new TextDecoder();
+ try{
+  while(connection===s){
+   const {value,done}=await s.reader.read();if(done||connection!==s)break;
+   pending+=dec.decode(value,{stream:true});let lines=pending.split('\n');pending=lines.pop().slice(-150);
+   for(let line of lines)if(s===connection)receive(line.trim())
+  }
+ }catch(e){log('USB 读取停止 '+e.message)}
+ finally{try{s.reader.releaseLock()}catch{}if(connection===s)disconnect('串口已丢失。请检查支撑和供电，当前显示离线库。')}
+}
+function receive(line){
+ if(/^ARMTEACH1 [0-7]$/.test(line)){
+  if(line!=='ARMTEACH1 0'){disconnect('控制板仍有旧输出。请在支撑好空臂并断开舵机供电后复位板子，再重连。');return}
+  if(phase==='armed'||phase==='arming'){disconnect('控制板发生复位，已退出控制。请检查电源与机构。');return}
+  phase='ready';render();msg('已识别 ArmTeach。先选速度，点击「③ 核对并启用」设置实际引脚、限位和起始角。');return
+ }
+ if(line==='ERR'){
+  if(phase==='arming'){phase='ready';render();msg('板子拒绝配置，请重新核对。')}
+  else if(phase==='armed')hold();
+  return
+ }
+ if(!/^POS [1-7] [01]( [0-9]{1,3}){6}$/.test(line)||!['armed','arming'].includes(phase))return;
+ const a=line.split(' ').slice(1).map(Number), next=a.slice(2,5),dest=a.slice(5);
+ if(a[0]!==armingMask||[...next,...dest].some((v,i)=>v<db.cfg[i%3][1]||v>db.cfg[i%3][3])){disconnect('回传状态不符。已请求暂停并退出控制。');return}
+ lastReply=performance.now();
+ if(phase==='arming'){phase='armed';mask=a[0];render();msg('实机已启用 '+(mask===7?'三轴':'J'+(1+Math.log2(mask)))+'。先用 ±1° 验证方向。切换轴组须支撑、断开舵机电源后复位重连。')}
+ cur=next;echo=dest;
+ if(a[1]){
+  run=null;
+  goal=cur.slice();dirty=false;
+  if(!paused)msg('板端已暂停，保持最后指令。确认空臂与通路后可解除暂停，先前目标已丢弃。');
+  paused=true;if(holdPending==='hold')holdPending=false
+ }else if(holdPending==='resume'){
+  paused=false;holdPending=false;goal=cur.slice();msg('已恢复，继续小步调角。')
+ }
+ update()
+}
+function hold(){
+ run=null;
+ if(!ready()||paused)return;
+ dirty=false;goal=cur.slice();
+ if(real){holdPending='hold';send('!');msg('已请求暂停，等待板端确认。')}
+ else{paused=true;msg('练习已暂停。点「解除暂停」继续。')}
+ update()
+}
+function resume(){
+ if(!ready()||!paused)return;
+ if(real){holdPending='resume';send('RESUME')}
+ else{paused=false;msg('当前是离线练习，滑块不会控制实物。')}
+ update()
+}
+let ping=0;
+setInterval(()=>{
+ const t=performance.now();
+ runTick();
+ if(phase==='demo'){
+  if(!paused&&t-lastStep>=db.period){lastStep=t;cur=cur.map((v,i)=>v+Math.sign(goal[i]-v));echo=goal.slice()}
+  update()
+ }else if(phase==='arming'&&t-lastReply>1800){disconnect('启用未获确认。先核对实机状态，禁止盲目重试。')}
+ else if(phase==='armed'){
+  if(t-lastReply>900){disconnect('状态回传超时，已请求暂停。请检查板子后重连。');return}
+  if(t-ping>=180){ping=t;send('PING')}
+  if(!paused&&!holdPending&&dirty&&t-lastTx>=65){
+   dirty=false;lastTx=t;send('SET '+goal.join(' '))
+  }
+  update()
+ }
+},30);
+window.addEventListener('keydown',e=>{if(e.key==='Escape')hold()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&(real||run))hold()});
+window.addEventListener('pagehide',()=>{if(real)hold()});
+function download(name,txt){
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/octet-stream'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2500)
+}
+function backup(){download('ArmTeach_'+db.source+'.json',JSON.stringify(db,null,2))}
+async function restore(input){
+ const f=input.files[0];if(!f)return;
+ try{
+  if(f.size>40000)throw Error();
+  let copy=JSON.parse(await f.text());if(!valid(copy,real))throw Error();
+  if(real&&phase!=='ready')return;
+  if(!(await ask('用此文件覆盖当前库和配置？不会发送舵机指令。')))return;
+  db=copy;save();initPos();render();toast('恢复完成，请复核引脚、起始角和限位')
+ }catch{toast('无效备份，或离线与实机类型不匹配。')}
+ finally{input.value=''}
+}
+function csv(){
+ const title=['模式','位置',...db.cfg.map((a,i)=>'J'+(i+1)+'_D'+a[0]+'_度')];
+ let rows=db.points.filter(p=>p.pos).map(r=>[real?'实机指令':'离线练习',r.name,...r.pos]);
+ if(!rows.length){toast('先记录一个位置');return}
+ let [a,b]=db.points;if(a.pos&&b.pos)rows.push(['角差','B减A',...b.pos.map((v,i)=>v-a.pos[i])]);
+ download('Angles_'+db.source+'.csv','\uFEFF'+[title,...rows].map(r=>r.join(',')).join('\r\n'))
+}
+function showCode(name,txt,note){
+ $('codeName').textContent=name;$('src').value=txt;$('codeNote').textContent=note;$('copy').textContent='复制全部代码';$('code').showModal()
+}
+function firmware(){showCode('ArmTeach.ino',sketch,'Arduino IDE 新建草图，清空默认内容，粘贴全部代码。用 Servo 库。此程序用于 USB 滑块示教，上电不会自动转动。')}
+async function copyCode(){
+ try{await navigator.clipboard.writeText($('src').value);$('copy').textContent='已复制'}
+ catch{$('src').select();$('copy').textContent=document.execCommand('copy')?'已复制':'已选中，按 Ctrl+C'}
+}
+function replayCode(){
+ if(!routeValid())return;
+ let use4=!!db.points[2].pos;
+ let out=replay.replace('@SOURCE@',real?'Recorded Servo.write commands. Check load and clearance before use.':'DEMO DATA. Simulation only.')
+ .replace('@DEMO@',real?'false':'true').replace('@PINS@',db.cfg.map(a=>a[0]).join(',')).replace('@LOW@',db.cfg.map(a=>a[1]).join(',')).replace('@HIGH@',db.cfg.map(a=>a[3]).join(','))
+ .replace('@DATA@',db.points.slice(0,use4?4:2).map(p=>'  {'+p.pos.join(', ')+'}, // '+p.name).join('\n'))
+ .replace('@ORDER@',use4?'2,0,2,3,1,3':'0,1').replace('@SPEED@',db.period);
+ showCode('ABReplay.ino',out,(real?'实机空臂回放，上传会替换示教程序。':'离线演练版，编译后无舵机输出。实机版须用实机点位生成。')+'串口 115200，换行。ARM 直接到首点，NEXT 走一段，PLAY 从首点连走一轮，! 暂停。终点再发 NEXT 会直接回首点，先确认回程无障碍。')
+}
+loadBank();
+
+</script></body></html>
